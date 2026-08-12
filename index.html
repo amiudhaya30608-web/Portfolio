@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Amisha U | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0f172a;
+  color:white;
+  line-height:1.6;
+}
+
+/* NAVBAR */
+
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  left:0;
+  background:rgba(15,23,42,0.95);
+  z-index:1000;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 8%;
+}
+
+.logo{
+  color:#38bdf8;
+  font-size:28px;
+  font-weight:700;
+}
+
+.nav-links{
+  display:flex;
+  list-style:none;
+  gap:25px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:white;
+  transition:0.3s;
+}
+
+.nav-links a:hover{
+  color:#38bdf8;
+}
+
+.menu-btn{
+  display:none;
+  font-size:30px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:0 20px;
+  background:linear-gradient(to right,#0f172a,#1e293b);
+}
+
+.profile-img{
+  width:180px;
+  height:180px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid #38bdf8;
+  margin-bottom:25px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.hero h1{
+  font-size:55px;
+}
+
+.hero span{
+  color:#38bdf8;
+}
+
+.hero h3{
+  margin:15px 0;
+  font-size:28px;
+}
+
+.hero p{
+  max-width:700px;
+  margin:auto;
+}
+
+.hero-buttons{
+  margin-top:25px;
+}
+
+.btn{
+  display:inline-block;
+  padding:12px 25px;
+  background:#38bdf8;
+  color:black;
+  text-decoration:none;
+  border-radius:8px;
+  margin:10px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+.btn-outline{
+  background:transparent;
+  border:2px solid #38bdf8;
+  color:white;
+}
+
+/* SECTION */
+
+.section{
+  padding:100px 10%;
+}
+
+.section-title{
+  text-align:center;
+  font-size:40px;
+  margin-bottom:50px;
+  color:#38bdf8;
+}
+
+.about-container,
+.skill-card,
+.project-card,
+.education-card,
+.contact-container{
+  background:#1e293b;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+.skills-container,
+.education-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.project-container{
+  display:flex;
+  justify-content:center;
+}
+
+.skill-card h3,
+.project-card h3,
+.education-card h3{
+  color:#38bdf8;
+  margin-bottom:15px;
+}
+
+.skill-card ul{
+  list-style:none;
+}
+
+.skill-card li{
+  margin-bottom:10px;
+}
+
+/* CONTACT */
+
+.social-links{
+  margin-top:20px;
+}
+
+.social-links a{
+  text-decoration:none;
+  color:#38bdf8;
+  margin-right:20px;
+  font-weight:600;
+}
+
+/* FOOTER */
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#020617;
+}
+
+/* ANIMATION */
+
+.fade-up{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 1s ease;
+}
+
+.fade-up.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .menu-btn{
+    display:block;
+  }
+
+  .nav-links{
+    position:absolute;
+    top:70px;
+    right:-100%;
+    width:220px;
+    background:#1e293b;
+    flex-direction:column;
+    padding:20px;
+    transition:0.4s;
+  }
+
+  .nav-links.active{
+    right:20px;
+  }
+
+  .hero h1{
+    font-size:38px;
+  }
+
+  .hero h3{
+    font-size:22px;
+  }
+
+}
+
+  </style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+  <nav>
+
+    <h2 class="logo">AMISHA U</h2>
+
+    <ul class="nav-links">
+
+      <li><a href="#home">Home</a></li>
+
+      <li><a href="#about">About</a></li>
+
+      <li><a href="#skills">Skills</a></li>
+
+      <li><a href="#projects">Projects</a></li>
+
+      <li><a href="#internship">Internship</a></li>
+
+      <li><a href="#education">Education</a></li>
+
+      <li><a href="#contact">Contact</a></li>
+
+    </ul>
+
+    <div class="menu-btn" id="menu-btn">☰</div>
+
+  </nav>
+
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+  <div class="hero-content fade-up">
+
+    <h1>Hello, I'm <span>Amisha U</span></h1>
+
+    <h3>BCA Student</h3>
+
+    <p>
+      Passionate about IT, Web Development, Cloud Computing, and Problem Solving.
+    </p>
+
+    <div class="hero-buttons">
+
+      <a href="#contact" class="btn">Contact Me</a>
+
+      <a href="#projects" class="btn btn-outline">View Projects</a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+
+  <h2 class="section-title">About Me</h2>
+
+  <div class="about-container fade-up">
+
+    <p>
+      I am a BCA student with a keen interest in the IT field and emerging technologies.
+      Proficient in the basics of C++, Python, and Data Structures.
+      Knowledge of Cloud Computing fundamentals and its applications.
+      Strong problem-solving and analytical thinking skills.
+      Quick learner, adaptable to new technologies and dynamic environments.
+      Effective communicator with strong teamwork and collaboration skills.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section class="section" id="skills">
+
+  <h2 class="section-title">Skills</h2>
+
+  <div class="skills-container fade-up">
+
+    <div class="skill-card">
+
+      <h3>Technical Skills</h3>
+
+      <ul>
+
+        <li>Programming Languages: C++, Python (Basics)</li>
+
+        <li>HTML, CSS, JavaScript</li>
+
+        <li>Data Structures: Arrays, Linked List, Trees</li>
+
+        <li>Cloud Computing Basics</li>
+
+      </ul>
+
+    </div>
+
+    <div class="skill-card">
+
+      <h3>Core Skills</h3>
+
+      <ul>
+
+        <li>Problem Solving</li>
+
+        <li>Logical Thinking</li>
+
+        <li>Basic Algorithms</li>
+
+        <li>Analytical Thinking</li>
+
+      </ul>
+
+    </div>
+
+    <div class="skill-card">
+
+      <h3>Soft Skills</h3>
+
+      <ul>
+
+        <li>Strong Communication Skills</li>
+
+        <li>Teamwork and Collaboration</li>
+
+        <li>Quick Learner</li>
+
+        <li>Adaptability</li>
+
+      </ul>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="section" id="projects">
+
+  <h2 class="section-title">Projects</h2>
+
+  <div class="project-container fade-up">
+
+    <div class="project-card">
+
+      <h3>Responsive Portfolio Website</h3>
+
+      <p>
+        Developed a responsive portfolio using HTML, CSS, and JavaScript.
+        Implemented smooth animations and user-friendly navigation.
+        Designed sections: Home, About, Skills, Projects, Contact.
+        Optimized for mobile and desktop devices.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- INTERNSHIP -->
+
+<section class="section" id="internship">
+
+  <h2 class="section-title">Internship</h2>
+
+  <div class="education-container fade-up">
+
+    <div class="education-card">
+
+      <h3>Web Development Internship</h3>
+
+      <p>
+        Successfully completed internship training in Web Development.
+      </p>
+
+      <p>
+        Worked with HTML, CSS, and JavaScript to create responsive and user-friendly websites.
+      </p>
+
+      <p>
+        Learned frontend development concepts, UI design, and website optimization techniques.
+      </p>
+
+      <p>
+        Improved practical knowledge in web technologies and problem-solving skills.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section class="section" id="education">
+
+  <h2 class="section-title">Education</h2>
+
+  <div class="education-container fade-up">
+
+    <div class="education-card">
+
+      <h3>BCA - Bachelor of Computer Application</h3>
+
+      <p>Theivanai Ammal College of Women, Villupuram</p>
+
+      <p>2026 – Present</p>
+
+      <p>Expected Graduation on 2028</p>
+
+      <p>Current CGPA : 7.5 / 10</p>
+
+    </div>
+
+    <div class="education-card">
+
+      <h3>HSC</h3>
+
+      <p>Tagore Matric Higher Secondary School, Deviyakurichi, Salem</p>
+
+      <p>Year : 2024 – 2025</p>
+
+      <p>Score : 64%</p>
+
+    </div>
+
+    <div class="education-card">
+
+      <h3>SSLC</h3>
+
+      <p>SRM Muthamil Higher Secondary School, Thalaivasal, Salem</p>
+
+      <p>Year : 2022 – 2023</p>
+
+      <p>Score : 69.2%</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- LANGUAGES -->
+
+<section class="section">
+
+  <h2 class="section-title">Languages</h2>
+
+  <div class="education-container fade-up">
+
+    <div class="education-card">
+
+      <h3>Tamil</h3>
+
+    </div>
+
+    <div class="education-card">
+
+      <h3>English</h3>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+
+  <h2 class="section-title">Contact</h2>
+
+  <div class="contact-container fade-up">
+
+    <p><strong>Phone:</strong> 8438890320</p>
+
+    <p><strong>Email:</strong> amiudhaya30608@gmail.com</p>
+
+    <div class="social-links">
+
+      <a href="https://www.linkedin.com/in/amisha-udhayakumar-5b001b3a8" target="_blank">
+        LinkedIn
+      </a>
+
+      <a href="https://github.com/amiudhaya30608-web" target="_blank">
+        GitHub
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <p>© 2026 Amisha U | Portfolio Website</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const menuBtn = document.getElementById('menu-btn');
+
+const navLinks = document.querySelector('.nav-links');
+
+menuBtn.addEventListener('click', () => {
+
+  navLinks.classList.toggle('active');
+
+});
+
+const fadeElements = document.querySelectorAll('.fade-up');
+
+const observer = new IntersectionObserver((entries) => {
+
+  entries.forEach((entry) => {
+
+    if(entry.isIntersecting){
+
+      entry.target.classList.add('show');
+
+    }
+
+  });
+
+});
+
+fadeElements.forEach((el) => observer.observe(el));
+
+</script>
+
+</body>
+</html>
